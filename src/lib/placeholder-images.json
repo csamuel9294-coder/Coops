@@ -1,0 +1,28 @@
+{
+  "placeholderImages": [
+    {
+      "id": "hero-car-wash",
+      "description": "Modern car wash facility with blue lighting",
+      "imageUrl": "https://images.unsplash.com/photo-1520333781090-e1ad16305173?auto=format&fit=crop&q=80&w=1200",
+      "imageHint": "car wash"
+    },
+    {
+      "id": "wash-bay",
+      "description": "Soap and water on a car in a wash bay",
+      "imageUrl": "https://images.unsplash.com/photo-1605152276897-4f618f831968?auto=format&fit=crop&q=80&w=800",
+      "imageHint": "cleaning car"
+    },
+    {
+      "id": "dry-bay",
+      "description": "Polishing a clean car",
+      "imageUrl": "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&q=80&w=800",
+      "imageHint": "luxury car"
+    },
+    {
+      "id": "coops-logo",
+      "description": "Coop's Car Wash Logo",
+      "imageUrl": "https://images.unsplash.com/photo-1662027044921-6febc57a0c53?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxidXNpbmVzcyUyMGxvZ298ZW58MHx8fHwxNzcwMTYzODY0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "business logo"
+    }
+  ]
+}

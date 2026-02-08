@@ -1,0 +1,119 @@
+
+{
+  "entities": {
+    "StageMetrics": {
+      "title": "StageMetrics",
+      "type": "object",
+      "properties": {
+        "startTime": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "endTime": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "duration": {
+          "type": "number",
+          "description": "Duration in seconds"
+        },
+        "laneId": {
+          "type": "string"
+        },
+        "passed": {
+          "type": "boolean",
+          "description": "Whether the stage was passed (primarily for QC)."
+        },
+        "checks": {
+          "type": "object",
+          "description": "Quality check results mapped by area and criteria.",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "dirtySpots": { "type": "boolean" },
+              "excessiveWater": { "type": "boolean" },
+              "insufficientArmorAll": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    },
+    "WashJob": {
+      "title": "WashJob",
+      "description": "Represents a vehicle moving through the car wash workflow.",
+      "type": "object",
+      "properties": {
+        "registration": {
+          "type": "string",
+          "description": "The vehicle registration number."
+        },
+        "vehicleType": {
+          "type": "string",
+          "enum": ["car", "small-suv", "large-suv", "van-other"]
+        },
+        "vehicleColor": {
+          "type": "string"
+        },
+        "service": {
+          "type": "string",
+          "enum": ["express", "express-plus", "super"],
+          "description": "The main wash service selected."
+        },
+        "additionalInterior": {
+          "type": "boolean",
+          "description": "Whether an interior clean was added."
+        },
+        "buffHeadlights": {
+          "type": "boolean"
+        },
+        "engineWash": {
+          "type": "boolean"
+        },
+        "armorAll": {
+          "type": "boolean"
+        },
+        "extraDirty": {
+          "type": "boolean",
+          "description": "Whether the vehicle is marked as extra dirty."
+        },
+        "branchId": {
+          "type": "string",
+          "description": "The ID of the branch."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["waiting", "waiting-dry", "waiting-interior", "waiting-qc", "wash-bay", "dry-bay", "interior-clean", "quality-check", "completed"],
+          "description": "The current stage in the workflow."
+        },
+        "checkInTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the vehicle was first registered."
+        },
+        "completedTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the vehicle finished the final stage."
+        },
+        "totalDuration": {
+          "type": "number",
+          "description": "Total time spent on compound in seconds."
+        },
+        "washBay": { "$ref": "#/entities/StageMetrics" },
+        "dryBay": { "$ref": "#/entities/StageMetrics" },
+        "interiorClean": { "$ref": "#/entities/StageMetrics" },
+        "qualityCheck": { "$ref": "#/entities/StageMetrics" }
+      },
+      "required": ["registration", "branchId", "status", "checkInTime", "vehicleType", "vehicleColor"]
+    }
+  },
+  "auth": {
+    "providers": ["password"]
+  },
+  "firestore": {
+    "/branches/{branchId}/jobs/{jobId}": {
+      "schema": "WashJob",
+      "description": "Individual wash jobs for a specific branch."
+    }
+  }
+}
